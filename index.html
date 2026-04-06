@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StrikersAI</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;scroll-behavior:smooth}
+    body{font-family:Poppins,sans-serif;background:#050505;color:#fff;overflow-x:hidden}
+
+    header{display:flex;justify-content:space-between;align-items:center;padding:20px 40px;position:sticky;top:0;background:rgba(0,0,0,.85);backdrop-filter:blur(12px);z-index:1000;flex-wrap:wrap;box-shadow:0 4px 15px rgba(0,0,0,0.5)}
+    header h1{color:red;font-weight:700;letter-spacing:1px;margin-bottom:10px;font-size:1.8rem}
+
+    nav{display:flex;flex-wrap:wrap;justify-content:center;gap:15px}
+    nav a{color:#fff;text-decoration:none;position:relative;font-size:.9rem;transition:.3s}
+    nav a::after{content:'';position:absolute;width:0;height:2px;background:red;bottom:-5px;left:0;transition:.3s}
+    nav a:hover::after{width:100%}
+
+    section{padding:100px 20px}
+
+    .hero{height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;background:linear-gradient(135deg,#1a0000,#000);background-size:400% 400%;animation:gradientMove 15s ease infinite;position:relative;overflow:hidden}
+    @keyframes gradientMove{0%{background-position:0 50%}50%{background-position:100% 50%}100%{background-position:0 50%}}
+    .hero h2{font-size:3.2rem;letter-spacing:1px;text-shadow:0 0 25px red;margin-bottom:15px}
+    .hero p{opacity:.85;margin:15px 0 25px;font-size:1.1rem}
+
+    .btn{background:red;padding:14px 36px;border:none;border-radius:30px;color:#fff;font-size:1rem;cursor:pointer;transition:.3s;box-shadow:0 0 15px red}
+    .btn:hover{transform:scale(1.05);box-shadow:0 0 35px red}
+
+    .badge{margin-top:15px;font-size:.85rem;opacity:.85}
+
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:30px}
+
+    .card{background:rgba(255,255,255,0.05);backdrop-filter:blur(12px);padding:25px;border-radius:25px;text-align:center;transition:.4s;box-shadow:0 0 15px rgba(255,0,0,0.25)}
+    .card:hover{transform:translateY(-12px);box-shadow:0 0 35px rgba(255,0,0,0.7)}
+
+    .screenshots{display:flex;gap:20px;overflow-x:auto;padding-bottom:10px;scroll-behavior:smooth}
+    .phone{min-width:180px;height:400px;background:#111;border-radius:30px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:600;flex-shrink:0;transition:.4s;box-shadow:0 0 10px rgba(255,0,0,0.3)}
+    .phone:hover{transform:scale(1.05);box-shadow:0 0 30px red}
+
+    .testimonial-carousel{display:flex;overflow-x:auto;gap:20px;padding:30px 0;scroll-behavior:smooth}
+    .testimonial{min-width:200px;background:rgba(255,255,255,0.05);backdrop-filter:blur(14px);padding:20px;border-radius:25px;flex-shrink:0;transition:.4s;box-shadow:0 0 10px rgba(255,0,0,0.2)}
+    .testimonial:hover{transform:scale(1.05);box-shadow:0 0 35px red}
+
+    .cta{background:linear-gradient(135deg,#1a0000,#000);text-align:center;border-radius:25px;padding:60px 20px;margin:50px 0;box-shadow:0 0 25px rgba(255,0,0,0.4)}
+    .cta h2{font-size:2.6rem;margin-bottom:20px;text-shadow:0 0 20px red}
+    .cta p{font-size:1.1rem;margin-bottom:25px;opacity:.95}
+
+    .legal{max-width:900px;margin:auto;line-height:1.9;font-size:.92rem;opacity:.9}
+    .legal h3{margin-top:25px;color:#ff4d4d}
+
+    footer{padding:60px 20px;background:#000;border-top:2px solid red;text-align:center}
+    footer .footer-content{display:flex;flex-direction:column;gap:15px;align-items:center}
+    footer .footer-links{display:flex;gap:25px;flex-wrap:wrap;justify-content:center}
+    footer .footer-links a{color:#fff;text-decoration:none;font-size:.9rem;transition:.3s}
+    footer .footer-links a:hover{color:red}
+    footer p{opacity:.6;font-size:.85rem;margin-top:10px}
+
+    .fade{opacity:0;transform:translateY(30px);transition:1s}
+    .show{opacity:1;transform:translateY(0)}
+
+    @media(max-width:768px){
+      .hero h2{font-size:2.4rem}
+      .hero p{font-size:1rem}
+      .btn{padding:12px 28px;font-size:.95rem}
+      .grid{gap:20px}
+      .card{padding:20px}
+      .phone{min-width:150px;height:350px}
+    }
+    @media(max-width:480px){
+      header{padding:15px 20px}
+      nav{gap:10px}
+      .hero h2{font-size:1.8rem}
+      .hero p{font-size:.85rem}
+      .cta h2{font-size:2rem}
+      .cta p{font-size:.9rem}
+      .testimonial{min-width:150px;padding:15px}
+      footer .footer-links{gap:15px}
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>StrikersAI</h1>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#features">Features</a>
+    <a href="#screens">App</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#testimonials">Testimonials</a>
+    <a href="#privacy">Privacy</a>
+    <a href="#terms">Terms</a>
+  </nav>
+</header>
+
+<section class="hero" id="home">
+  <h2>Train Smarter. Dominate Games.</h2>
+  <p>The all-in-one AI platform for footballers.</p>
+  <button class="btn">Download Now</button>
+  <div class="badge">Available on iOS & Android (coming soon)</div>
+</section>
+
+<section id="features" class="fade">
+  <h2>Powerful Features</h2>
+  <div class="grid">
+    <div class="card">⚽ Smart Training Plans tailored to your level</div>
+    <div class="card">🥗 Nutrition tracking & AI meal suggestions</div>
+    <div class="card">🤖 AI Coach for instant advice</div>
+    <div class="card">📸 Appearance & habit insights</div>
+    <div class="card">🧠 Skill & performance analysis</div>
+    <div class="card">📈 Progress tracking dashboard</div>
+  </div>
+</section>
+
+<section id="screens" class="fade">
+  <h2>App Preview</h2>
+  <div class="screenshots">
+    <div class="phone">Screen 1</div>
+    <div class="phone">Screen 2</div>
+    <div class="phone">Screen 3</div>
+    <div class="phone">Screen 4</div>
+  </div>
+</section>
+
+<section id="testimonials" class="fade">
+  <h2>What Users Say</h2>
+  <div class="testimonial-carousel">
+    <div class="testimonial">"StrikersAI has completely transformed my training!" – Alex F.</div>
+    <div class="testimonial">"I’ve seen real improvement in my finishing and speed." – Jordan P.</div>
+    <div class="testimonial">"The AI coach makes me feel like I have a personal trainer 24/7." – Mia S.</div>
+  </div>
+</section>
+
+<section id="pricing" class="fade">
+  <h2>Simple Pricing</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>$5/month</h3>
+      <p>Monthly plan</p>
+      <button class="btn">Start Now</button>
+    </div>
+    <div class="card" style="border:2px solid red">
+      <h3>$49/year</h3>
+      <p>Best value – yearly plan</p>
+      <button class="btn">Get Started</button>
+    </div>
+  </div>
+</section>
+
+<section class="cta fade">
+  <h2>Start Your Journey Today</h2>
+  <p>Join athletes improving every day with StrikersAI.</p>
+  <button class="btn">Get Started</button>
+</section>
+
+<section id="privacy">
+  <h2>Privacy Policy</h2>
+  <div class="legal">
+    <p><strong>Last updated:</strong> 2026</p>
+    <h3>1. Information We Collect</h3>
+    <p>We collect personal info, usage data, and AI input data.</p>
+    <h3>2. AI Features & Uploaded Content</h3>
+    <p>Text, images, and other inputs are processed securely for results and are not sold.</p>
+    <h3>3. How We Use Your Information</h3>
+    <p>Personalization, feature improvement, monitoring, and abuse prevention.</p>
+    <h3>4. Data Sharing</h3>
+    <p>Trusted third-party services only, no selling of data.</p>
+    <h3>5. Data Storage & Security</h3>
+    <p>We protect your data but cannot guarantee complete security.</p>
+    <h3>6. Your Rights</h3>
+    <p>Access, update, or delete your data anytime.</p>
+    <h3>7. Children's Privacy</h3>
+    <p>Not intended for under 13; we don’t knowingly collect children’s data.</p>
+    <h3>8. Changes to This Policy</h3>
+    <p>Policy updates may happen; continued use means acceptance.</p>
+    <h3>9. Contact</h3>
+    <p>Email: support@strikersai.com</p>
+  </div>
+</section>
+
+<section id="terms">
+  <h2>Terms of Service</h2>
+  <div class="legal">
+    <p><strong>Last updated:</strong> 2026</p>
+    <h3>1. Acceptance of Terms</h3>
+    <p>By using StrikersAI, you agree to these terms.</p>
+    <h3>2. Eligibility</h3>
+    <p>Must be 13+ to use.</p>
+    <h3>3. Accounts</h3>
+    <p>Responsible for all activity under your account.</p>
+    <h3>4. Subscriptions & Billing</h3>
+    <p>Auto-renewing monthly/yearly plans.</p>
+    <h3>5. Cancellation & Refunds</h3>
+    <p>Cancel anytime; refunds not guaranteed unless required by law.</p>
+    <h3>6. Acceptable Use</h3>
+    <p>No misuse, hacking, disruption, or unlawful activities.</p>
+    <h3>7. AI Disclaimer</h3>
+    <p>Outputs are for informational purposes only.</p>
+    <h3>8. Limitation of Liability</h3>
+    <p>Not responsible for injuries, damages, or losses.</p>
+    <h3>9. Termination</h3>
+    <p>We may suspend/terminate violating accounts.</p>
+    <h3>10. Changes to Terms</h3>
+    <p>Terms may update; continued use indicates acceptance.</p>
+    <h3>11. Contact</h3>
+    <p>Email: support@strikersai.com</p>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-content">
+    <div class="footer-links">
+      <a href="#home">Home</a>
+      <a href="#features">Features</a>
+      <a href="#screens">App</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#testimonials">Testimonials</a>
+      <a href="#privacy">Privacy</a>
+      <a href="#terms">Terms</a>
+    </div>
+    <p>© 2026 StrikersAI. All rights reserved.</p>
+  </div>
+</footer>
+
+<script>
+const observer=new IntersectionObserver(entries=>{
+ entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('show')}})
+});
+document.querySelectorAll('.fade').forEach(el=>observer.observe(el));
+</script>
+
+</body>
+</html>
